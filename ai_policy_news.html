@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global AI Policy Pulse | 글로벌 인공지능 정책 동향</title>
+  <!-- Google Fonts: Outfit for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design Tokens & Variables */
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131a2b;
+      --bg-card: rgba(25, 35, 58, 0.45);
+      --bg-card-hover: rgba(33, 47, 78, 0.6);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-color-hover: rgba(255, 255, 255, 0.15);
+      
+      /* Pure & Luxurious Color Palette */
+      --accent-primary: #4f46e5; /* Indigo */
+      --accent-primary-glow: rgba(79, 70, 229, 0.4);
+      --accent-secondary: #06b6d4; /* Cyan */
+      --accent-secondary-glow: rgba(6, 182, 212, 0.3);
+      
+      --tag-eu: #3b82f6;
+      --tag-us: #ef4444;
+      --tag-kr: #10b981;
+      --tag-global: #f59e0b;
+
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-highlight: #ffffff;
+      
+      --font-outfit: 'Outfit', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+      
+      --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-inter);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Glassmorphic Background Orbs (No AI graphics, just premium geometric/lighting design) */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-primary-glow) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      z-index: -1;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent-secondary-glow) 0%, transparent 70%);
+      bottom: 10%;
+      left: -200px;
+      z-index: -1;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(11, 15, 25, 0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 2rem;
+      height: 2rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: var(--font-outfit);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--accent-primary-glow);
+    }
+
+    .brand-name {
+      font-family: var(--font-outfit);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-highlight);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-highlight);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(79, 70, 229, 0.15);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      color: #a5b4fc;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-tag span {
+      width: 6px;
+      height: 6px;
+      background-color: #818cf8;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #818cf8;
+    }
+
+    .hero h1 {
+      font-family: var(--font-outfit);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-highlight);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 50%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2.5rem auto;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Hero Image Wrapper */
+    .hero-image-container {
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .hero-image-container img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition-smooth);
+    }
+
+    .hero-image-container:hover img {
+      transform: scale(1.02);
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(11, 15, 25, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Statistics / Pulse Overview Cards */
+    .pulse-overview {
+      max-width: 1200px;
+      margin: 0 auto 4rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pulse-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pulse-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .pulse-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-color-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .pulse-card:hover::before {
+      opacity: 1;
+    }
+
+    .pulse-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pulse-value {
+      font-family: var(--font-outfit);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-highlight);
+      margin-bottom: 0.5rem;
+    }
+
+    .pulse-trend {
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .pulse-trend.up { color: #34d399; }
+    .pulse-trend.down { color: #f87171; }
+
+    /* Content Layout */
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .content-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Filter Controls */
+    .filter-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(25, 35, 58, 0.6);
+      padding: 0.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--bg-primary);
+      color: var(--text-highlight);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      background: rgba(25, 35, 58, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      color: var(--text-main);
+      font-family: var(--font-inter);
+      font-size: 0.85rem;
+      width: 240px;
+      transition: var(--transition-smooth);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      width: 280px;
+      background: rgba(25, 35, 58, 0.9);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Main News Feed */
+    .news-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: var(--transition-smooth);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .news-card:hover {
+      border-color: var(--border-color-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-tag.eu { background: rgba(59, 130, 246, 0.15); color: var(--tag-eu); border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-tag.us { background: rgba(239, 68, 68, 0.15); color: var(--tag-us); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-tag.kr { background: rgba(16, 185, 129, 0.15); color: var(--tag-kr); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-tag.global { background: rgba(245, 158, 11, 0.15); color: var(--tag-global); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .card-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .news-title {
+      font-family: var(--font-outfit);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-highlight);
+      line-height: 1.35;
+    }
+
+    .news-summary {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .policy-impact {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+    }
+
+    .policy-impact strong {
+      color: var(--text-highlight);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1rem;
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .author-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--accent-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .read-more:hover {
+      color: var(--text-highlight);
+    }
+
+    .read-more svg {
+      transition: var(--transition-smooth);
+    }
+
+    .read-more:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Sidebar Content */
+    .sidebar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      position: sticky;
+      top: 5rem;
+    }
+
+    .sidebar-widget {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .widget-title {
+      font-family: var(--font-outfit);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-highlight);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Policy Timeline Widget */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 5px;
+      bottom: 5px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-primary);
+      z-index: 1;
+      margin-top: 4px;
+    }
+
+    .timeline-dot.cyan { border-color: var(--accent-secondary); }
+    .timeline-dot.amber { border-color: var(--tag-global); }
+
+    .timeline-content {
+      flex: 1;
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-highlight);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Popular Keywords Widget */
+    .keyword-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .keyword-tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .keyword-tag:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-color-hover);
+      color: var(--text-highlight);
+    }
+
+    /* Quick Resources Widget */
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .resource-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      padding: 0.5rem;
+      border-radius: 6px;
+      transition: var(--transition-smooth);
+    }
+
+    .resource-item a:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-highlight);
+    }
+
+    /* Footer */
+    footer {
+      background: #080c14;
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">P</div>
+        <span class="brand-name">Policy Pulse</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">정책 동향</a></li>
+        <li><a href="#">가이드라인</a></li>
+        <li><a href="#">전문가 분석</a></li>
+        <li><a href="#">글로벌 리포트</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero animate-fade-in">
+    <div class="hero-tag">
+      <span></span> AI & 테크놀로지 법제화 추이 요약
+    </div>
+    <h1>신뢰성과 혁신의 균형,<br><span>글로벌 AI 정책 포커스</span></h1>
+    <p>주요국 정부와 국제기구가 제시하는 인공지능 관련 가이드라인, 법률안 제정 동향 및 산업 규제 변화 요약을 한눈에 전달합니다.</p>
+    
+    <div class="hero-image-container">
+      <img src="ai_policy_hero_1781843727489.png" alt="글로벌 AI 정책 포커스 회의장 전경">
+      <div class="hero-image-overlay"></div>
+    </div>
+  </section>
+
+  <!-- Pulse Statistics Grid (Brief Overview Dashboard) -->
+  <section class="pulse-overview animate-fade-in" style="animation-delay: 0.1s;">
+    <!-- Stat 1 -->
+    <div class="pulse-card">
+      <div class="pulse-label">유럽연합 AI 법안</div>
+      <div class="pulse-value">본격 발효 단계</div>
+      <div class="pulse-trend up">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+        </svg>
+        고위험 AI 분류 및 규제 개시
+      </div>
+    </div>
+    <!-- Stat 2 -->
+    <div class="pulse-card">
+      <div class="pulse-label">대한민국 인공지능 기본법</div>
+      <div class="pulse-value">국회 논의 조율</div>
+      <div class="pulse-trend up">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+        </svg>
+        신뢰성 인증 및 자율 규제 조화
+      </div>
+    </div>
+    <!-- Stat 3 -->
+    <div class="pulse-card">
+      <div class="pulse-label">미국 백악관 행정명령</div>
+      <div class="pulse-value">기준 표준화 수립</div>
+      <div class="pulse-trend down" style="color: var(--text-muted);">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15m0 0h11.25m-11.25 0V8.25"></path>
+        </svg>
+        NIST 가이드라인 후속조치 진행
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Container -->
+  <main class="content-container animate-fade-in" style="animation-delay: 0.2s;">
+    
+    <!-- News Section (Left Column) -->
+    <section>
+      <!-- Filter controls -->
+      <div class="filter-wrapper">
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterCategory('all')">전체</button>
+          <button class="filter-btn" onclick="filterCategory('kr')">국내 정책</button>
+          <button class="filter-btn" onclick="filterCategory('global')">해외 정책</button>
+          <button class="filter-btn" onclick="filterCategory('guideline')">가이드라인</button>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input type="text" placeholder="정책 키워드 검색..." id="searchInput" onkeyup="searchNews()">
+        </div>
+      </div>
+
+      <!-- News Cards -->
+      <div class="news-feed" id="newsFeed">
+        <!-- Post 1 -->
+        <article class="news-card" data-category="global">
+          <div class="card-meta">
+            <span class="badge-tag eu">유럽연합 (EU)</span>
+            <span class="card-date">2026년 6월 15일</span>
+          </div>
+          <h2 class="news-title">EU 인공지능법(AI Act), 단계별 추가 의무조항 발효 개시</h2>
+          <p class="news-summary">유럽연합의 포괄적 AI 규제법인 'AI Act'의 고위험 인공지능 시스템 분류 기준 및 적합성 평가 의무에 대한 실무 세부 조항이 본격 시행되었습니다. 생체 인식 정보 처리 기술 및 인프라 통제 부문에 활용되는 시스템 설계 기업은 60일 이내에 적합성 보고서를 제출해야 합니다.</p>
+          <div class="policy-impact">
+            <strong>영향 및 분석:</strong> 고위험군 분류 대상에 속할 경우 제3자 적합성 인증이 의무화되므로, EU 진출을 준비하는 국내 테크 기업들의 컴플라이언스 비용 상승이 우려됩니다.
+          </div>
+          <div class="card-footer">
+            <div class="author-info">
+              <div class="author-avatar">EU</div>
+              <span>글로벌 규제 통신원</span>
+            </div>
+            <a href="#" class="read-more">
+              상세 분석 보기
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="news-card" data-category="kr">
+          <div class="card-meta">
+            <span class="badge-tag kr">대한민국</span>
+            <span class="card-date">2026년 6월 10일</span>
+          </div>
+          <h2 class="news-title">과학기술정보통신부, 신뢰할 수 있는 인공지능 인증제 개편 방안 발표</h2>
+          <p class="news-summary">정부가 인공지능의 안전성을 담보하면서도 스타트업의 진입 장벽을 낮추기 위해 민간 주도의 AI 신뢰성 인증 가이드라인을 새롭게 수립했습니다. 민간 자율 규제 원칙을 기반으로 하되, 공공 안전과 직결된 고성능 알고리즘에 대해서만 최소한의 기술 검증을 거치는 신속 심사 제도가 마련됩니다.</p>
+          <div class="policy-impact">
+            <strong>영향 및 분석:</strong> 과도한 법적 규제에 앞서 업계 자율 기준을 우대하겠다는 취지로 파악되어, 단기적으로 기술 개발 가속화 효과가 기대됩니다.
+          </div>
+          <div class="card-footer">
+            <div class="author-info">
+              <div class="author-avatar">KR</div>
+              <span>정책브리핑 분석팀</span>
+            </div>
+            <a href="#" class="read-more">
+              상세 분석 보기
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="news-card" data-category="guideline">
+          <div class="card-meta">
+            <span class="badge-tag global">글로벌 표준</span>
+            <span class="card-date">2026년 6월 04일</span>
+          </div>
+          <h2 class="news-title">ISO/IEC 공식 표준, AI 안전 평가 프레임워크 2.0 권고안 확정</h2>
+          <p class="news-summary">국제표준화기구(ISO)와 국제전기기술위원회(IEC)가 인공지능 시스템의 안전 및 리스크 분석을 위한 신규 평가 프레임워크 권고안을 정식 발표했습니다. 본 표준은 시스템 배포 후 상시 모니터링을 통한 예측 오차율 측정 및 편향성 필터링 기법의 표준 기준을 제시하고 있습니다.</p>
+          <div class="policy-impact">
+            <strong>영향 및 분석:</strong> 다국적 기업 간 데이터/기술 거래 표준 계약 체결 시 본 가이드라인의 준수 여부가 핵심 평가지표로 활용될 가능성이 매우 큽니다.
+          </div>
+          <div class="card-footer">
+            <div class="author-info">
+              <div class="author-avatar">G</div>
+              <span>국제 표준화 동향원</span>
+            </div>
+            <a href="#" class="read-more">
+              상세 분석 보기
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="news-card" data-category="global">
+          <div class="card-meta">
+            <span class="badge-tag us">미국 (US)</span>
+            <span class="card-date">2026년 5월 28일</span>
+          </div>
+          <h2 class="news-title">美 상원 초당적 리스크 통제 예산안 통과, 보안 평가 센터 설립 착수</h2>
+          <p class="news-summary">미국 연방의회 상원이 대규모 기초 모델의 탈옥 위협과 잠재적 오용 위험을 사전에 모니터링하는 전문 국가 평가 센터 설립 예산안을 처리했습니다. 국가안보와 맞닿아 있는 파운데이션 모델에 대해 정기적인 적색팀(Red-teaming) 검사를 수행하는 권한이 부여됩니다.</p>
+          <div class="policy-impact">
+            <strong>영향 및 분석:</strong> 국경을 넘나드는 기술 개발 흐름 속에 고성능 연산 자원을 다루는 빅테크들의 데이터 투명성 요구가 한층 거세질 것으로 평가됩니다.
+          </div>
+          <div class="card-footer">
+            <div class="author-info">
+              <div class="author-avatar">US</div>
+              <span>미국 지사 특파원</span>
+            </div>
+            <a href="#" class="read-more">
+              상세 분석 보기
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sidebar (Right Column) -->
+    <aside class="sidebar-wrapper">
+      
+      <!-- Timeline Widget -->
+      <div class="sidebar-widget">
+        <h3 class="widget-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          주요 정책 캘린더
+        </h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">2026년 7월</div>
+              <div class="timeline-title">EU 고위험 AI 신고 개시</div>
+              <div class="timeline-desc">규제 적용 대상 고위험 시스템의 사전 등록 포털 오픈.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot cyan"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">2026년 9월</div>
+              <div class="timeline-title">한·일 공동 가이드라인 수립</div>
+              <div class="timeline-desc">동아시아 테크 연합 신뢰성 모델 공동 연구 결과 발표 예정.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot amber"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">2026년 12월</div>
+              <div class="timeline-title">Global AI G7 협약체 가동</div>
+              <div class="timeline-desc">안전 헌장 체결 후 세부 이행 안 조항 심의 의결 예정.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keywords Cloud Widget -->
+      <div class="sidebar-widget">
+        <h3 class="widget-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          주요 키워드
+        </h3>
+        <div class="keyword-cloud">
+          <span class="keyword-tag" onclick="setSearchValue('고위험')">고위험 AI</span>
+          <span class="keyword-tag" onclick="setSearchValue('규제')">적합성 평가</span>
+          <span class="keyword-tag" onclick="setSearchValue('자율')">자율 규제</span>
+          <span class="keyword-tag" onclick="setSearchValue('안전성')">신뢰성 검증</span>
+          <span class="keyword-tag" onclick="setSearchValue('표준')">국제 표준</span>
+          <span class="keyword-tag" onclick="setSearchValue('국가')">국가 안보</span>
+        </div>
+      </div>
+
+      <!-- Important Resources -->
+      <div class="sidebar-widget">
+        <h3 class="widget-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          관련 리소스
+        </h3>
+        <ul class="resource-list">
+          <li class="resource-item">
+            <a href="#">
+              <span>EU AI Act 원문 번역본</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="resource-item">
+            <a href="#">
+              <span>민간 자율 신뢰성 체크리스트</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- Premium Footer -->
+  <footer>
+    <p>&copy; 2026 Policy Pulse. All rights reserved.</p>
+    <p>글로벌 인공지능 정책 모니터링 허브 - 본 페이지는 가독성 높은 현대적 디자인을 기반으로 정책 소식을 요약합니다.</p>
+  </footer>
+
+  <script>
+    // Filtering logic
+    function filterCategory(category) {
+      // Update buttons active class
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      const eventTarget = window.event ? window.event.target : null;
+      if (eventTarget && eventTarget.classList.contains('filter-btn')) {
+        eventTarget.classList.add('active');
+      } else {
+        // Fallback fallback selector if triggered programmatically
+        buttons.forEach(btn => {
+          if (btn.innerText.toLowerCase().includes(category)) {
+            btn.classList.add('active');
+          }
+        });
+      }
+
+      const cards = document.querySelectorAll('.news-card');
+      cards.forEach(card => {
+        if (category === 'all') {
+          card.style.display = 'flex';
+        } else {
+          if (card.getAttribute('data-category') === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // Search logic
+    function searchNews() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll('.news-card');
+
+      cards.forEach(card => {
+        const title = card.querySelector('.news-title').innerText.toLowerCase();
+        const summary = card.querySelector('.news-summary').innerText.toLowerCase();
+        
+        if (title.includes(filter) || summary.includes(filter)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Keyword Cloud Quick Trigger
+    function setSearchValue(val) {
+      const input = document.getElementById('searchInput');
+      input.value = val;
+      searchNews();
+    }
+  </script>
+</body>
+</html>
